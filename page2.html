@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Winter Symphony</title>
+
+    <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+
+     <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="page1.html">Page 1</a>
+        <a href="page2.html">Page 2</a>
+        <a href="page3.html">Page 3</a>
+        <a href="page4.html">Page 4</a>
+        <a href="About.html">About</a>
+    </nav>
+
+
+    <!-- IMAGES WITH FAVOURITE HEARTS -->
+
+    <div class="img-box">
+        <img src="img/winter symphony.png">
+        <span class="heart">♡</span>
+    </div>
+
+    <div class="img-box">
+        <img src="img/winter symphony1.png">
+        <span class="heart">♡</span>
+    </div>
+
+    <div class="img-box">
+        <img src="img/winter symphony2.png">
+        <span class="heart">♡</span>
+    </div>
+
+    <div class="img-box">
+        <img src="img/winter symphony3.png">
+        <span class="heart">♡</span>
+    </div>
+
+    <div class="img-box">
+        <img src="img/winter symphony4.png">
+        <span class="heart">♡</span>
+    </div>
+
+    <div class="img-box">
+        <img src="img/winter symphony5.png">
+        <span class="heart">♡</span>
+    </div>
+
+    <div class="img-box">
+        <img src="img/winter symphony6.png">
+        <span class="heart">♡</span>
+    </div>
+
+    <!-- FAVOURITE SCRIPT -->
+<script>
+const boxes = document.querySelectorAll(".img-box");
+
+boxes.forEach(box => {
+    const img = box.querySelector("img");
+    const heart = box.querySelector(".heart");
+
+    // Use image source as a unique key
+    const favKey = "fav_" + img.getAttribute("src");
+
+    // Restore saved favourite state on page load
+    if (localStorage.getItem(favKey) === "true") {
+        box.classList.add("fav");
+        heart.textContent = "❤️";
+    }
+
+    // Toggle and save when clicking heart
+    heart.addEventListener("click", () => {
+        box.classList.toggle("fav");
+
+        if (box.classList.contains("fav")) {
+            heart.textContent = "❤️";
+            localStorage.setItem(favKey, "true");
+        } else {
+            heart.textContent = "♡";
+            localStorage.removeItem(favKey);
+        }
+    });
+});
+</script>
+
+</body>
+</html>
